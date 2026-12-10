@@ -6,10 +6,6 @@ a:hover {
     color: blue;
 }
 
-a[aria-disabled="true"] {
-    text-decoration: underline;
-}
-
 svg {
     min-width: 0px;
 }
@@ -22,7 +18,7 @@ svg {
     flex: 0 0 100%;
     display: flex;
     flex: 0;
-    gap: 4rem;
+    gap: 2rem;
     align-items: end;
     border-bottom: black solid 2px;
 }
@@ -49,4 +45,13 @@ svg {
     margin-right: auto;
     font-size: 2rem;
     color: black;
+}
+
+/*styole of links in the nav*/
+.nav-link {
+    color: orange;
+}
+
+.nav-link:hover {
+    color: seagreen;
 }

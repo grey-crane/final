@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>CS4804 Final - About</title>
+    <link rel="stylesheet" href="../style.css">
+    <script type="importmap">
+    { "imports": {
+      "mithril": "https://esm.unpkg.com/mithril@2.3.8/mithril.js",
+      "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm"
+    }}
+    </script>
+</head>
+<body data-static>
+<div id="layout">
+    <div id="nav-root"></div>
+    <script type="module">
+      import m from "mithril"
+      import { Nav } from "../navigation.js"
+      m.render(document.getElementById("nav-root"),
+               m(Nav, { current: "about", root: "../" }))
+    </script>
+    <div id="info">
+        <div id="about">
+        <p> Our project includes several interactive visualizations that allow the user to explore different aspects of the NSDUH datasets from 2024 and 2025.</p>
+        <p>Specifically, we explore the questions of: </p>
+        <ul>
+            <li>How does substance use prevalence differ between individuals with and without mental health conditions?</li>
+            <li>Which demographic groups experience higher rates of substance use disorders?</li>
+            <li>What proportion of individuals with substance use disorders receive treatment?</li>
+            <li>What are the most commonly reported barriers to receiving treatment?</li>
+        </ul>
+        </div>
+        <div id="links">
+            <h4>Project Output</h4>
+            <a id="screencast" href="">Video will be embedded here</a>
+            <h4>Our Processed Data</h4>
+            <ul>
+            <li><a id="site-data" href="https://github.com/grey-crane/final/tree/main/site/data"
+                 target="_blank" rel="noreferrer nofollow">Data Used in the Site</a></li>
+            <li><a id="site-data" target="_blank" href="https://github.com/grey-crane/final/tree/main/raw-data">
+                Data Artifacts from Cleaning and Processing the Data</a></li>
+            </ul>
+            <h4>Data Sources</h4>
+            <ul>
+                <li><a id="2024-data" href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024"
+                    target="_blank" rel="noreferrer nofollow">2024 NSDUH Data</a></li>
+                <li><a id="2025-data" href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/datafiles/2024"
+                    target="_blank" rel="noreferrer nofollow">2025 NSDUH Data</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>
