@@ -63,14 +63,14 @@ export function q1gap(id, data, { width, height }) {
     return total > 0 ? (users / total) * 100 : null;
   }
 
-  // Remove substances for which one or both groups have no valid data.
+  // Remove substances for which one or both groups have no valid data
   const validData = gapData.filter(d =>
     d.withoutMentalIllness !== null &&
     d.withMentalIllness !== null
   );
 
   const { svg, show, hide } = setup(id, width, height);
-  const m = { l: 190, r: 65, t: 38, b: 30 };
+  const m = { l: 190, r: 65, t: 38, b: 50 };
   addLegend(svg, [{ label: "No mental illness", color: C.none }, { label: "Any mental illness", color: C.accent }], m.l, 17);
   const x = d3.scaleLinear([0, 100], [m.l, width - m.r]);
   const y = d3.scaleBand(
@@ -78,31 +78,32 @@ export function q1gap(id, data, { width, height }) {
     [m.t, height - m.b]
   ).padding(0.3);
 
-  // Vertical gridlines and x-axis labels.
+  // Vertical gridlines and x-axis labels
   const ticks = x.ticks(5);
   svg.append("g").selectAll("line").data(ticks).join("line").attr("x1", d => x(d)).attr("x2", d => x(d))
     .attr("y1", m.t).attr("y2", height - m.b).attr("stroke", C.grid);
-  svg.append("g").selectAll("text").data(ticks).join("text").attr("x", d => x(d)).attr("y", height - 8).attr("text-anchor", "middle")
+  svg.append("g").selectAll("text").data(ticks).join("text").attr("x", d => x(d)).attr("y", height - 25).attr("text-anchor", "middle")
     .attr("opacity", 0.65).style("font-size", "12px").text(d => `${d}%`);
 
-  // Substance labels.
+  // Substance labels
   const rows = svg.selectAll("g.row").data(validData).join("g").attr("class", "row").attr("transform", d => `translate(0, ${y(d.substance) + y.bandwidth() / 2})`);
   txt(rows.append("text")).attr("x", m.l - 10).attr("text-anchor", "end").attr("dy", ".32em").text(d => d.substance);
 
-  // Connect the two prevalence values.
+  // Connect the two prevalence values
   rows.append("line").attr("x1", d => x(d.withoutMentalIllness)).attr("x2", d => x(d.withMentalIllness)).attr("stroke", C.grid).attr("stroke-width", 3);
 
-  // No mental illness.
+  // No mental illness
   rows.append("circle").attr("cx", d => x(d.withoutMentalIllness)).attr("r", 6).attr("fill", C.none)
     .on("mousemove", (event, d) => show(event, `${d.substance}: ${d.withoutMentalIllness.toFixed(1)}% without mental illness`)).on("mouseleave", hide);
 
-  // Any mental illness.
+  // Any mental illness
   rows.append("circle").attr("cx", d => x(d.withMentalIllness)).attr("r", 6).attr("fill", C.accent)
     .on("mousemove", (event, d) => show(event, `${d.substance}: ${d.withMentalIllness.toFixed(1)}% with mental illness`)).on("mouseleave", hide);
 
-  // Difference in percentage points.
+  // Difference in percentage points
   txt(rows.append("text")).attr("x", width - 5).attr("text-anchor", "end").attr("dy", ".32em").attr("opacity", 0.75)
   .text(d => `${(d.withMentalIllness - d.withoutMentalIllness) > 0 ? "+" : ""}${(d.withMentalIllness - d.withoutMentalIllness).toFixed(1)} pp`);
+  txt(svg.append("text")).attr("x", (m.l + width - m.r) / 2).attr("y", height - 5).attr("text-anchor", "middle").style("font-weight", 600).text("Reported substance use (%)");
 }
 
 // Chart 2: by age
@@ -115,7 +116,7 @@ export function q1age(id, data, { width, height, options = {} }) {
   const { svg, show, hide } = setup(id, width, height);
   const host = d3.select("#" + id);
 
-  // Create dropdown controls.
+  // Create dropdown controls
   host.select(".q1age-controls").remove();
   const controls = host.insert("div", "svg").attr("class", "q1age-controls").style("margin-bottom", "12px");
   controls.append("label").attr("for", `${id}-substance`).style("margin-right", "8px").style("font-size", "13px").text("Select substance:");
@@ -126,7 +127,7 @@ export function q1age(id, data, { width, height, options = {} }) {
     : availableSubstances[0];
   dropdown.property("value", selectedDefault);
 
-  // Calculate prevalence using aggregated respondent counts.
+  // Calculate prevalence using aggregated respondent counts
   function prevalence(variable, ageCode, mentalHealthCode) {
     let total = 0;
     let users = 0;
@@ -142,8 +143,8 @@ export function q1age(id, data, { width, height, options = {} }) {
     return total > 0 ? (users / total) * 100 : null;
   }
 
-  const margin = { top: 40, right: 25, bottom: 50, left: 55 };
-  const x0 = d3.scaleBand().domain(ages.map(d => d.label)).range([margin.left, width - margin.right]).padding(0.2);
+  const m = { t: 40, r: 25, b: 50, l: 75 };
+  const x0 = d3.scaleBand().domain(ages.map(d => d.label)).range([m.l, width - m.r]).padding(0.2);
   const x1 = d3.scaleBand().domain(groups.map(d => d.code)).range([0, x0.bandwidth()]).padding(0.08);
 
   function drawChart(substance) {
@@ -157,26 +158,28 @@ export function q1age(id, data, { width, height, options = {} }) {
     }));
 
     const maxValue = d3.max(chartData, d => d3.max(d.values, v => v.value)) || 10;
-    const y = d3.scaleLinear().domain([0, Math.ceil(maxValue / 10) * 10 || 10]).nice().range([height - margin.bottom, margin.top]);
+    const y = d3.scaleLinear().domain([0, Math.ceil(maxValue / 10) * 10 || 10]).nice().range([height - m.b, m.t]);
 
-    // Clear previous chart before redrawing.
+    // Clear previous chart before redrawing
     svg.selectAll("*").remove();
 
-    // Horizontal gridlines.
+    // Horizontal gridlines
     const ticks = y.ticks(5);
 
-    svg.append("g").selectAll("line").data(ticks).join("line").attr("x1", margin.left).attr("x2", width - margin.right)
+    svg.append("g").selectAll("line").data(ticks).join("line").attr("x1", m.l).attr("x2", width - m.r)
       .attr("y1", d => y(d)).attr("y2", d => y(d)).attr("stroke", C.grid).attr("opacity", 0.5);
 
-    // Y-axis labels.
-    svg.append("g").selectAll("text").data(ticks).join("text").attr("x", margin.left - 8).attr("y", d => y(d))
+    // Y-axis labels
+    svg.append("g").selectAll("text").data(ticks).join("text").attr("x", m.l - 8).attr("y", d => y(d))
       .attr("dy", ".32em").attr("text-anchor", "end").style("font-size", "12px").text(d => `${d}%`);
+    txt(svg.append("text")).attr("transform", `translate(18, ${(m.t + height - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle")
+      .style("font-weight", 600).text("Reported substance use (%)");
 
-    // Age labels.
+    // Age labels
     svg.append("g").selectAll("text").data(ages).join("text").attr("x", d => x0(d.label) + x0.bandwidth() / 2)
       .attr("y", height - 15).attr("text-anchor", "middle").style("font-size", "12px").text(d => d.label);
 
-    // Grouped bars.
+    // Grouped bars
     for (const age of chartData) {
       for (const group of age.values) {
         if (group.value === null) continue;
@@ -191,8 +194,8 @@ export function q1age(id, data, { width, height, options = {} }) {
       }
     }
 
-    // Legend.
-    const legend = svg.append("g").attr("transform", `translate(${margin.left}, 15)`);
+    // Legend
+    const legend = svg.append("g").attr("transform", `translate(${m.l}, 15)`);
     groups.forEach((group, i) => {
       const entry = legend.append("g").attr("transform", `translate(${i * 175}, 0)`);
       entry.append("rect").attr("width", 11).attr("height", 11).attr("fill", group.color);
@@ -200,10 +203,10 @@ export function q1age(id, data, { width, height, options = {} }) {
     });
   }
 
-  // Initial chart.
+  // Initial chart
   drawChart(selectedDefault);
 
-  // Update chart when dropdown selection changes.
+  // Update chart when dropdown selection changes
   dropdown.on("change", function() {drawChart(this.value);});
 }
 
@@ -257,12 +260,12 @@ export function q1sev(id, data, { width, height, options = {} }) {
   const y = d3.scaleLinear().domain([0, Math.max(10, Math.ceil(maxValue / 10) * 10)]).nice().range([height - m.b, m.t]);
   grid(svg, m.l, width - m.r, y, y.ticks(5));
 
-  // Mental-health category labels.
+  // Mental-health category labels
   svg.selectAll(".x-label").data(groups).join("text").attr("class", "x-label").attr("x", d => x(d.label)).attr("y", height - 12)
       .attr("text-anchor", "middle").style("font-size", "12px").text(d => d.label);
   const colors = d3.scaleOrdinal().domain(substances).range(d3.schemeTableau10);
 
-  // One line per substance.
+  // One line per substance
   for (const d of validData) {
       const lineData = d.values.map((value, i) => ({
           group: groups[i].label,
@@ -276,11 +279,12 @@ export function q1sev(id, data, { width, height, options = {} }) {
           .on("mousemove", (event, point) => show(event, `${d.substance} · ${point.group}: ${point.value.toFixed(1)}%`)).on("mouseleave", hide);
   }
 
-  // Substance legend.
+  // Substance legend
   const legend = svg.append("g").attr("transform", `translate(${width - m.r + 15}, ${m.t})`);
   validData.forEach((d, i) => {
       const entry = legend.append("g").attr("transform", `translate(0, ${i * 22})`);
       entry.append("line").attr("x1", 0).attr("x2", 18).attr("y1", 0).attr("y2", 0).attr("stroke", colors(d.substance)).attr("stroke-width", 2.5);
       entry.append("text").attr("x", 25).attr("y", 4).style("font-size", "11px").text(d.substance);
   });
+  txt(svg.append("text")).attr("transform", `translate(18, ${(m.t + height - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").style("font-weight", 600).text("Reported substance use (%)");
 }

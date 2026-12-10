@@ -19,6 +19,7 @@ function setup(id, width, height) {
     return { svg, show, hide: () => tip.style("display", "none") }
 }
 
+const txt = (sel) => sel.style("font-size", "12px");
 function addLegend(svg, items, x, y, itemGap = 150) {
     const legend = svg.append("g").attr("class", "legend").attr("transform", `translate(${x}, ${y})`);
     
@@ -83,7 +84,7 @@ export function q2dem(id, data, { width, height }) {
     });
 
     // Chart dimensions
-    const m = { l: 175, r: 55, t: 65, b: 25 };
+    const m = { l: 175, r: 55, t: 65, b: 45 };
     const rh = (height - m.t - m.b) / rows.length;
     const maxValue = d3.max(rows.filter(r => !r.header),r => r.value) || 5;
 
@@ -92,7 +93,7 @@ export function q2dem(id, data, { width, height }) {
     const ticks = x.ticks(6);
     svg.append("g").selectAll("line").data(ticks).join("line").attr("stroke", C.grid).attr("opacity", 0.5)
         .attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", height - m.b);
-    svg.append("g").selectAll("text").data(ticks).join("text").attr("x", x).attr("y", height - 7).attr("text-anchor", "middle")
+    svg.append("g").selectAll("text").data(ticks).join("text").attr("x", x).attr("y", height - 25).attr("text-anchor", "middle")
         .style("font-size", "12px").attr("opacity", 0.65).text(d => d + "%");
 
     // Overall prevalence reference line
@@ -128,4 +129,5 @@ export function q2dem(id, data, { width, height }) {
 
     // Overall prevalence label
     svg.append("text").attr("x", x(overall) + 4).attr("y", height - m.b - 2).attr("fill", "grey").style("font-size", "12px").text(`Overall: ${overall.toFixed(1)}%`);
+    txt(svg.append("text")).attr("x", (m.l + width - m.r) / 2).attr("y", height - 5).attr("text-anchor", "middle").style("font-weight", 600).text("Respondents (%)");
 }
