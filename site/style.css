@@ -18,7 +18,7 @@ svg {
     flex: 0 0 100%;
     display: flex;
     flex: 0;
-    gap: 2rem;
+    gap: 1rem;
     align-items: end;
     border-bottom: black solid 2px;
 }
@@ -49,9 +49,9 @@ svg {
 
 /*styole of links in the nav*/
 .nav-link {
-    color: orange;
+    color: darkslateblue;
 }
 
 .nav-link:hover {
-    color: seagreen;
+    color: steelblue;
 }

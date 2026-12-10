@@ -6,15 +6,35 @@ m.route.prefix = "#"
 export const panels = {
   overview: {
     title: "Respondent Overview",
-    link: "NSDUH 2024 Data Explorer",
+    link: "NSDUH Data Explorer",
     chart: "partition",
     url: "data/demographics.json",
     labels: "data/labels.json",
     transform: partitionTree,   // nests the (already filtered) data for the chart
     options: { order: ["age", "education", "income", "employment"], sort: "label" },
   },
-  age:   { title: "Age",   chart: "exampleBar", link: "Age", filterable: false, url: "data/fake.json", options: { x: "label", y: "value" } },
-  trend: { title: "Trend", chart: "exampleBar", link: "Trend", filterable: false, url: "data/fake.json", options: { x: "label", y: "value", seed: 7 } },
+  // Q1 Charts
+  gap: { title: "Gap by Substance", chart: "q1gap", url: "data/q1.json", link: "Gap by Substance", options: {} },
+  age: { title: "Gap by Age", chart: "q1age", url: "data/q1.json", link: "Gap by Age",   options: { substances:
+    ["Marijuana", "Alcohol", "Any tobacco", "Nicotine vaping", "Any illicit drug", "Any prescription drug misuse",
+    "Hallucinogens", "Cocaine", "Methamphetamine", "Heroin"] } },
+  severity: { title: "Use by Severity", chart: "q1sev", url: "data/q1.json", link: "Use by Severity", options: {} },
+  // Q2 Chart
+  groups: { title: "Rates by Group", chart: "q2dem", url: "data/q2.json", link: "Rates by Group", options: {} },
+  q3: {
+    title: "Treatments in the past year for those with Drug and/or Alcohol Use Disorders",
+    link: "Treatments for those with disorders",
+    chart: "q3Bar",
+    url: "data/q3.json",
+    labels: "data/q3.json",
+  },
+  q4: {
+    title: "Barriers to treatments",
+    link: "Barriers to treatments",
+    chart: "q4Bar",
+    url: "data/q4.json",
+    labels: "data/q4.json",
+  },
 }
 const home = "overview"
 export const getId = (section) => Object.hasOwn(panels, section) ? section : home
