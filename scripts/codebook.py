@@ -10,7 +10,6 @@ import sys
 
 import pymupdf
 
-
 def main() -> None:
     doc = pymupdf.open(sys.argv[1])
     toc = doc.get_toc()
